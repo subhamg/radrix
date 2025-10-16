@@ -5,7 +5,7 @@ export interface Monitor {
   name: string;
   address: string;
   network: "ethereum" | "polygon" | "bsc" | "arbitrum" | "optimism";
-  eventType: "transfer" | "withdraw" | "proposal" | "custom";
+  eventType: "transfer" | "approval" | "paused" | "withdraw" | "proposal" | "custom";
   threshold: string;
   interval: number; // seconds
   status: "active" | "paused";
@@ -28,6 +28,8 @@ export const NETWORKS = [
 
 export const EVENT_TYPES = [
   { value: "transfer", label: "Transfer" },
+  { value: "approval", label: "Approval" },
+  { value: "paused", label: "Paused" },
   { value: "withdraw", label: "Withdraw" },
   { value: "proposal", label: "Proposal" },
   { value: "custom", label: "Custom Event" },

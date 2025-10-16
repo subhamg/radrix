@@ -12,11 +12,7 @@ export default function RunAuditPage() {
   const [isAuditing, setIsAuditing] = useState(false);
   const [auditResult, setAuditResult] = useState<typeof mockAuditReport | null>(null);
 
-  const handleRunAudit = async (data: {
-    address: string;
-    code?: string;
-    network: string;
-  }) => {
+  const handleRunAudit = async (data: { address: string; code?: string; network: string }) => {
     setIsAuditing(true);
     setAuditResult(null);
 
@@ -53,4 +49,3 @@ export default function RunAuditPage() {
     </div>
   );
 }
-

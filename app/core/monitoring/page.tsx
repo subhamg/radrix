@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { PageHeader } from "@/components/core/page-header";
-import { AddMonitorDialog } from "@/components/core/add-monitor-dialog";
-import { MonitorSettingsDialog } from "@/components/core/monitor-settings-dialog";
+import { AddMonitorDrawer } from "@/components/core/add-monitor-drawer";
+import { MonitorSettingsDrawer } from "@/components/core/monitor-settings-drawer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
@@ -110,11 +110,26 @@ export default function MonitoringPage() {
     setMonitors(monitors.filter((m) => m.id !== monitorId));
   };
 
+  // Calculate failed runs (dummy data)
+  const failedRuns = monitors.filter((m) => m.status === "paused").length;
+
+  // Network badge color mapping
+  const getNetworkBadgeVariant = (network: Monitor["network"]) => {
+    const variants = {
+      ethereum: "default",
+      polygon: "secondary",
+      bsc: "warning",
+      arbitrum: "outline",
+      optimism: "outline",
+    } as const;
+    return variants[network] || "outline";
+  };
+
   return (
     <div className="space-y-6">
       <PageHeader
         title="Monitoring"
-        description="Manage and track your active contract monitors"
+        description="Manage and track your smart contract monitors in real-time."
         actions={
           <>
             <Button
@@ -133,6 +148,57 @@ export default function MonitoringPage() {
         }
       />
 
+      {/* Summary Cards */}
+      <div className="grid gap-4 md:grid-cols-4">
+        <Card className="shadow-soft">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium text-muted-foreground">
+              Total Monitors
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-3xl font-bold">{monitors.length}</p>
+          </CardContent>
+        </Card>
+        <Card className="shadow-soft">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium text-muted-foreground">
+              Active Monitors
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-3xl font-bold text-success">
+              {monitors.filter((m) => m.status === "active").length}
+            </p>
+          </CardContent>
+        </Card>
+        <Card className="shadow-soft">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium text-muted-foreground">
+              Average Latency
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-3xl font-bold">
+              {monitors.length > 0
+                ? Math.round(
+                    monitors.reduce((acc, m) => acc + parseInt(m.latency), 0) / monitors.length
+                  )
+                : 0}
+              <span className="text-lg text-muted-foreground ml-1">ms</span>
+            </p>
+          </CardContent>
+        </Card>
+        <Card className="shadow-soft">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium text-muted-foreground">Failed Runs</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-3xl font-bold text-destructive">{failedRuns}</p>
+          </CardContent>
+        </Card>
+      </div>
+
       {/* Active Monitors */}
       <Card className="shadow-soft">
         <CardHeader>
@@ -141,17 +207,18 @@ export default function MonitoringPage() {
         <CardContent>
           {monitors.length === 0 ? (
             <div className="text-center py-8 text-muted-foreground">
-              <p>No monitors yet. Click "Add Monitor" to create one.</p>
+              <p>No monitors yet. Click &quot;Add Monitor&quot; to create one.</p>
             </div>
           ) : (
             <Table>
               <TableHeader>
                 <TableRow>
                   <TableHead>Monitor Name</TableHead>
+                  <TableHead>Network</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead>Last Run</TableHead>
                   <TableHead>Latency</TableHead>
-                  <TableHead>Actions</TableHead>
+                  <TableHead className="text-right">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -161,9 +228,17 @@ export default function MonitoringPage() {
                       <div>
                         <p className="font-medium">{monitor.name}</p>
                         <p className="text-xs text-muted-foreground">
-                          {monitor.address.slice(0, 10)}... · {monitor.network}
+                          {monitor.address.slice(0, 10)}...
                         </p>
                       </div>
+                    </TableCell>
+                    <TableCell>
+                      <Badge
+                        variant={getNetworkBadgeVariant(monitor.network)}
+                        className="capitalize"
+                      >
+                        {monitor.network}
+                      </Badge>
                     </TableCell>
                     <TableCell>
                       <Badge variant={monitor.status === "active" ? "success" : "secondary"}>
@@ -175,7 +250,7 @@ export default function MonitoringPage() {
                     </TableCell>
                     <TableCell className="font-mono text-xs">{monitor.latency}</TableCell>
                     <TableCell>
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center justify-end gap-2">
                         <Button
                           variant="ghost"
                           size="icon"
@@ -206,55 +281,14 @@ export default function MonitoringPage() {
         </CardContent>
       </Card>
 
-      {/* Monitor Stats */}
-      <div className="grid gap-4 md:grid-cols-3">
-        <Card className="shadow-soft">
-          <CardHeader>
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Total Monitors
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-3xl font-bold">{monitors.length}</p>
-          </CardContent>
-        </Card>
-        <Card className="shadow-soft">
-          <CardHeader>
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Active Monitors
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-3xl font-bold">
-              {monitors.filter((m) => m.status === "active").length}
-            </p>
-          </CardContent>
-        </Card>
-        <Card className="shadow-soft">
-          <CardHeader>
-            <CardTitle className="text-sm font-medium text-muted-foreground">Avg Latency</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-3xl font-bold">
-              {monitors.length > 0
-                ? Math.round(
-                    monitors.reduce((acc, m) => acc + parseInt(m.latency), 0) / monitors.length
-                  )
-                : 0}
-              ms
-            </p>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Dialogs */}
-      <AddMonitorDialog
+      {/* Drawers */}
+      <AddMonitorDrawer
         open={addDialogOpen}
         onOpenChange={setAddDialogOpen}
         onAdd={handleAddMonitor}
       />
 
-      <MonitorSettingsDialog
+      <MonitorSettingsDrawer
         open={settingsDialogOpen}
         onOpenChange={setSettingsDialogOpen}
         monitor={selectedMonitor}

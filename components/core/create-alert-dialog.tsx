@@ -12,7 +12,13 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Plus, Save } from "lucide-react";
 import { AlertRule, SEVERITY_OPTIONS, CONDITION_TYPES } from "@/lib/types/alert";
@@ -139,16 +145,19 @@ export function CreateAlertDialog({
                 Severity <span className="text-destructive">*</span>
               </Label>
               <Select
-                id="severity"
                 value={severity}
-                onChange={(e) => setSeverity(e.target.value as AlertRule["severity"])}
-                required
+                onValueChange={(value) => setSeverity(value as AlertRule["severity"])}
               >
-                {SEVERITY_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
+                <SelectTrigger id="severity">
+                  <SelectValue placeholder="Select severity" />
+                </SelectTrigger>
+                <SelectContent>
+                  {SEVERITY_OPTIONS.map((opt) => (
+                    <SelectItem key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
               </Select>
             </div>
 
@@ -157,16 +166,19 @@ export function CreateAlertDialog({
                 Condition Type <span className="text-destructive">*</span>
               </Label>
               <Select
-                id="condition-type"
                 value={conditionType}
-                onChange={(e) => setConditionType(e.target.value as AlertRule["conditionType"])}
-                required
+                onValueChange={(value) => setConditionType(value as AlertRule["conditionType"])}
               >
-                {CONDITION_TYPES.map((type) => (
-                  <option key={type.value} value={type.value}>
-                    {type.label}
-                  </option>
-                ))}
+                <SelectTrigger id="condition-type">
+                  <SelectValue placeholder="Select condition type" />
+                </SelectTrigger>
+                <SelectContent>
+                  {CONDITION_TYPES.map((type) => (
+                    <SelectItem key={type.value} value={type.value}>
+                      {type.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
               </Select>
             </div>
           </div>

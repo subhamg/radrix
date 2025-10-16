@@ -6,7 +6,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Select } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Shield, Loader2 } from "lucide-react";
 
 interface AuditFormProps {
@@ -63,19 +69,18 @@ export function AuditForm({ onSubmit, isLoading = false }: AuditFormProps) {
               <Label htmlFor="network">
                 Network <span className="text-destructive">*</span>
               </Label>
-              <Select
-                id="network"
-                value={network}
-                onChange={(e) => setNetwork(e.target.value)}
-                disabled={isLoading}
-                required
-              >
-                <option value="ethereum">Ethereum Mainnet</option>
-                <option value="polygon">Polygon</option>
-                <option value="bsc">Binance Smart Chain</option>
-                <option value="arbitrum">Arbitrum</option>
-                <option value="optimism">Optimism</option>
-                <option value="avalanche">Avalanche</option>
+              <Select value={network} onValueChange={setNetwork} disabled={isLoading}>
+                <SelectTrigger id="network">
+                  <SelectValue placeholder="Select network" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="ethereum">Ethereum Mainnet</SelectItem>
+                  <SelectItem value="polygon">Polygon</SelectItem>
+                  <SelectItem value="bsc">Binance Smart Chain</SelectItem>
+                  <SelectItem value="arbitrum">Arbitrum</SelectItem>
+                  <SelectItem value="optimism">Optimism</SelectItem>
+                  <SelectItem value="avalanche">Avalanche</SelectItem>
+                </SelectContent>
               </Select>
               <p className="text-xs text-muted-foreground">Select the blockchain network</p>
             </div>

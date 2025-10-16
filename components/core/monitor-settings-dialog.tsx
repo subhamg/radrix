@@ -130,7 +130,7 @@ export function MonitorSettingsDialog({
             </div>
             <Switch
               checked={status === "active"}
-              onCheckedChange={(checked) => setStatus(checked ? "active" : "paused")}
+              onCheckedChange={(checked: boolean) => setStatus(checked ? "active" : "paused")}
             />
           </div>
 
@@ -160,7 +160,7 @@ export function MonitorSettingsDialog({
           </div>
 
           {/* Read-only Info */}
-          <div className="rounded-lg border border-border bg-muted/20 p-3 space-y-2">
+          <div className="rounded-lg border border-border bg-muted/20 p-3 space-y-3">
             <div className="flex justify-between text-sm">
               <span className="text-muted-foreground">Last Run:</span>
               <span className="font-medium">{monitor.lastRun}</span>
@@ -180,6 +180,27 @@ export function MonitorSettingsDialog({
               <Badge variant="outline" className="capitalize">
                 {monitor.network}
               </Badge>
+            </div>
+
+            {/* Performance Sparkline */}
+            <div className="pt-2 border-t border-border/50">
+              <p className="text-xs text-muted-foreground mb-2">Performance (Last 24h)</p>
+              <div className="h-12 w-full bg-muted/40 rounded flex items-end justify-between px-1 gap-0.5">
+                {/* Simple dummy sparkline using divs */}
+                {[42, 58, 65, 48, 72, 55, 68, 75, 62, 80, 71, 85, 78, 69, 74, 82].map(
+                  (height, i) => (
+                    <div
+                      key={i}
+                      className="flex-1 bg-primary/60 rounded-t transition-all"
+                      style={{ height: `${height}%` }}
+                      title={`${height}ms`}
+                    />
+                  )
+                )}
+              </div>
+              <p className="text-xs text-muted-foreground mt-1 text-center">
+                Avg: {monitor.latency}
+              </p>
             </div>
           </div>
 
