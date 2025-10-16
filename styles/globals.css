@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Light mode colors */
+    --background: 0 0% 100%;
+    --foreground: 210 20% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 20% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 20% 10%;
+/* 
+    --primary: 142 71% 45%;
+    --primary-foreground: 144 100% 98%; */
+
+    --secondary: 210 16% 93%;
+    --secondary-foreground: 210 20% 14%;
+
+    --muted: 210 16% 96%;
+    --muted-foreground: 210 9% 40%;
+
+    --accent: 210 16% 96%;
+    --accent-foreground: 210 20% 14%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 144 100% 98%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 0%;
+
+    --border: 210 16% 90%;
+    --input: 210 16% 90%;
+    /* --ring: 210 100% 40%;
+    --primary-border: 142 71% 45%; */
+
+    /* /* Alternative Blue/Sky Primary (Tailwind sky-500):
+       Uncomment these lines and comment out the green primary above */
+       --primary: 199 89% 48%;
+       --primary-foreground: 0 0% 100%;
+       --ring: 199 89% 48%;
+       --primary-border: 199 89% 48%;
+    /* */ 
+  }
+
+  .dark {
+    --background: 222 35% 6%;
+    --foreground: 210 20% 96%;
+
+    --card: 222 35% 7%;
+    --card-foreground: 210 20% 96%;
+
+    --popover: 222 35% 7%;
+    --popover-foreground: 210 20% 96%;
+/* 
+    --primary: 142 71% 45%;
+    --primary-foreground: 144 100% 98%; */
+
+    --secondary: 220 15% 16%;
+    --secondary-foreground: 210 20% 96%;
+
+    --muted: 220 15% 15%;
+    --muted-foreground: 214 13% 65%;
+
+    --accent: 220 15% 16%;
+    --accent-foreground: 210 20% 96%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 144 100% 98%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 0%;
+
+    --border: 220 15% 18%;
+    --input: 220 15% 18%;
+    /* --ring: 142 71% 45%; */
+    /* --primary-border: 142 71% 45%; */
+
+    /* Alternative Blue/Sky Primary for dark mode: */
+       --primary: 199 89% 48%;
+       --primary-foreground: 0 0% 100%;
+       --ring: 199 89% 48%;
+       --primary-border: 199 89% 48%;
+   
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html,
+  body,
+  :root {
+    height: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
